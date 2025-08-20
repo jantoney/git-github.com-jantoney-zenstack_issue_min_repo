@@ -1,0 +1,34 @@
+// import "./common"
+
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["views"]
+  output   = "./src/generated/prisma/client"
+}
+
+plugin zod {
+  provider = '@core/zod'
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Registration {
+  id                     String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  // Discriminator for delegation
+  regType                String
+  @@delegate(regType)
+
+  // Self-relation: a registration can replace another registration
+  replacedRegistrationId String?
+  replacedRegistration   Registration?  @relation("ReplacedBy", fields: [replacedRegistrationId], references: [id])
+  replacements           Registration[] @relation("ReplacedBy")
+}
+
+// Delegated subtype
+model RegistrationFramework extends Registration {
+  // no extra fields; purpose is to trigger generator’s UpdateInput for a delegated model
+  // colouraa String
+}

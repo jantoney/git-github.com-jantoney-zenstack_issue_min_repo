@@ -1,0 +1,38 @@
+{
+  "name": "@ir/api",
+  "version": "1.0.1",
+  "description": "Implant Registries API",
+  "type": "module",
+  "private": true,
+  "main": "dist/index",
+  "exports": {
+    ".": "./dist/index",
+    "./src": {
+      "import": "./src/index.ts",
+      "types": "./src/index.ts"
+    },
+    "./src/routers": "./src/routers/index"
+  },
+  "packageManager": "pnpm@10.14.0",
+  "scripts": {
+    "production": "pnpm run patch:reset && ./test.sh",
+    "patched": "pnpm run patch:reset && pnpm run patch:zenstack && ./test.sh",
+    "patch:zenstack": "cp -r ./node_modules_patch/zenstack/plugins/zod/* ./node_modules/zenstack/plugins/zod/",
+    "patch:reset": "rm -rf \"node_modules\" \"prisma\" \"src\" && pnpm install"
+  },
+  "dependencies": {
+    "@prisma/client": "6.14",
+    "@zenstackhq/runtime": "2.18.1",
+    "zod": "^3.25.0"
+  },
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@zenstackhq/sdk": "2.18.1",
+    "prisma": "6.14",
+    "zenstack": "2.18.1"
+  },
+  "volta": {
+    "node": "24.5.0"
+  }
+}
